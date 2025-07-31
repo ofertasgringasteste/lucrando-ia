@@ -1,13 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from 'react';
+import { QuizFlow } from '@/components/quiz/QuizFlow';
+import { SalesPage } from '@/components/sales/SalesPage';
+import { QuizProvider, useQuizContext } from '@/contexts/QuizContext';
+
+const FunnelContent = () => {
+  const [showSalesPage, setShowSalesPage] = useState(false);
+  const { userData } = useQuizContext();
+
+  const handleQuizComplete = () => {
+    setShowSalesPage(true);
+  };
+
+  if (showSalesPage) {
+    return <SalesPage userData={userData} />;
+  }
+
+  return <QuizFlow onComplete={handleQuizComplete} />;
+};
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <QuizProvider>
+      <FunnelContent />
+    </QuizProvider>
   );
 };
 

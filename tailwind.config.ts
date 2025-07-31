@@ -18,6 +18,9 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				'poppins': ['Poppins', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -67,6 +70,11 @@ export default {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
 				sm: 'calc(var(--radius) - 4px)'
+			},
+			boxShadow: {
+				'soft': '0 4px 12px hsla(216, 94%, 59%, 0.15)',
+				'strong': '0 8px 24px hsla(216, 94%, 59%, 0.25)',
+				'accent': '0 4px 16px hsla(44, 100%, 63%, 0.3)',
 			},
 			keyframes: {
 				'accordion-down': {
