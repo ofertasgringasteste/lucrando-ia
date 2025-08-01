@@ -2,12 +2,6 @@ import { QuizQuestion } from '@/types/quiz';
 
 export const quizQuestions: QuizQuestion[] = [
   {
-    id: 'name',
-    title: 'Primero, ¿cómo te llamas?',
-    type: 'name',
-    placeholder: 'Escribe tu nombre aquí...'
-  },
-  {
     id: 'phone-usage',
     title: 'Hola [NOME]! ¿Usas tu celular todo el día?',
     type: 'choice',

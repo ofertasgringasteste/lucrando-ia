@@ -89,13 +89,31 @@ export const ValueStack = () => {
   };
 
   return (
-    <section className="py-16 px-6 bg-gradient-to-br from-accent/5 to-primary/5">
-      <div className="max-w-md mx-auto">
+    <section className="py-16 px-6 bg-black relative overflow-hidden">
+      {/* Matrix Background */}
+      <div className="absolute inset-0">
+        {[...Array(15)].map((_, i) => (
+          <div
+            key={`matrix-${i}`}
+            className="absolute text-green-400/20 mono text-xs pointer-events-none"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animation: `matrixFall ${3 + Math.random() * 2}s linear infinite`,
+              animationDelay: `${Math.random() * 3}s`
+            }}
+          >
+            {Math.random().toString(2).substr(2, 5)}
+          </div>
+        ))}
+      </div>
+      
+      <div className="max-w-md mx-auto relative z-10">
         <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-foreground mb-4">
+          <h2 className="text-2xl font-bold text-green-400 mb-4 mono">
             Todo lo que obtienes HOY
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-green-300 mono">
             Valor total: <span className="line-through">${totalValue}</span>
           </p>
         </div>
@@ -104,8 +122,8 @@ export const ValueStack = () => {
           {valueItems.map((item) => (
             <div
               key={item.id}
-              className={`bg-card border border-border rounded-2xl transition-all duration-300 cursor-pointer ${
-                expandedItem === item.id ? 'shadow-strong' : 'shadow-soft hover:shadow-strong'
+              className={`matrix-card transition-all duration-300 cursor-pointer ${
+                expandedItem === item.id ? 'border-green-400/40' : 'hover:border-green-400/30'
               }`}
               onClick={() => handleItemClick(item.id)}
             >
@@ -114,13 +132,13 @@ export const ValueStack = () => {
                   <div className="flex items-center space-x-3 flex-1">
                     <span className="text-2xl">{item.emoji}</span>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-foreground">{item.title}</h3>
-                      <p className="text-sm text-muted-foreground">{item.description}</p>
+                      <h3 className="font-semibold text-green-400 mono">{item.title}</h3>
+                      <p className="text-sm text-green-300 mono">{item.description}</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <span className="font-bold text-primary">{item.value}</span>
-                    <span className={`transition-transform ${
+                    <span className="font-bold text-green-400 mono">{item.value}</span>
+                    <span className={`transition-transform text-green-300 ${
                       expandedItem === item.id ? 'rotate-180' : ''
                     }`}>
                       ↓
@@ -129,12 +147,12 @@ export const ValueStack = () => {
                 </div>
 
                 {expandedItem === item.id && (
-                  <div className="mt-4 pt-4 border-t border-border">
+                  <div className="mt-4 pt-4 border-t border-green-400/20">
                     <div className="space-y-2">
                       {item.details.map((detail, index) => (
                         <div key={index} className="flex items-start space-x-2">
-                          <span className="text-secondary mt-0.5">✓</span>
-                          <span className="text-sm text-muted-foreground">{detail}</span>
+                          <span className="text-green-400 mt-0.5">✓</span>
+                          <span className="text-sm text-green-300 mono">{detail}</span>
                         </div>
                       ))}
                     </div>
@@ -146,20 +164,20 @@ export const ValueStack = () => {
         </div>
 
         {/* Price Comparison */}
-        <div className="mt-8 bg-gradient-to-r from-secondary/10 to-primary/10 border border-secondary/20 rounded-2xl p-6">
+        <div className="mt-8 bg-green-400/10 border border-green-400/20 rounded-2xl p-6">
           <div className="text-center space-y-4">
             <div>
-              <p className="text-sm text-muted-foreground">Valor total normal:</p>
-              <p className="text-2xl line-through text-muted-foreground">${totalValue}</p>
+              <p className="text-sm text-green-300 mono">Valor total normal:</p>
+              <p className="text-2xl line-through text-green-300 mono">${totalValue}</p>
             </div>
             
             <div>
-              <p className="text-sm text-secondary font-semibold">Tu precio HOY:</p>
-              <p className="text-4xl font-bold text-primary">$6.99</p>
+              <p className="text-sm text-green-400 font-semibold mono">Tu precio HOY:</p>
+              <p className="text-4xl font-bold text-green-400 mono">$6.99</p>
             </div>
             
             <div className="text-center">
-              <p className="text-sm font-semibold text-accent">
+              <p className="text-sm font-semibold text-green-400 mono">
                 Ahorras: ${totalValue - 6.99} (94% OFF)
               </p>
             </div>
@@ -167,11 +185,16 @@ export const ValueStack = () => {
         </div>
 
         <div className="mt-8 text-center">
-          <button className="w-full btn-primary text-lg font-semibold pulse-grow">
+          <a 
+            href="https://pay.speedsellx.com/688958DCDF9ED" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="block w-full matrix-button text-lg font-semibold py-4 rounded-xl transition-all duration-300 mono"
+          >
             🔥 Obtener todo por $6.99
-          </button>
+          </a>
           
-          <p className="text-xs text-muted-foreground mt-3">
+          <p className="text-xs text-green-300 mt-3 mono">
             Precio especial válido por tiempo limitado
           </p>
         </div>

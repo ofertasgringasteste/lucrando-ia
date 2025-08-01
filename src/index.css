@@ -1,218 +1,363 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Design system for IA Ingresos Funnel App
-All colors MUST be HSL. Mobile-first design focused on conversion.
-*/
+/* Root variables for consistent theming */
+:root {
+  --matrix-green: #00FF41;
+  --matrix-green-dark: #008F11;
+  --matrix-bg: #000000;
+  --matrix-card: #0a0a0a;
+  --matrix-text: #ffffff;
+  --matrix-text-dim: #b0b0b0;
+  --matrix-accent: #00cc33;
+}
 
-@layer base {
-  :root {
-    /* Brand Colors */
-    --primary: 216 94% 59%;        /* #4285f4 - Blue trust */
-    --primary-foreground: 0 0% 100%;
-    
-    --secondary: 143 69% 45%;      /* #34a853 - Green success */
-    --secondary-foreground: 0 0% 100%;
-    
-    --accent: 44 100% 63%;         /* #fbbc04 - Yellow highlight */
-    --accent-foreground: 0 0% 20%;
-    
-    /* Neutral Colors */
-    --background: 0 0% 100%;       /* #ffffff */
-    --foreground: 0 0% 20%;        /* #333333 */
-    
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 20%;
-    
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 20%;
-    
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 50%;
-    
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-    
-    --border: 0 0% 90%;
-    --input: 0 0% 95%;
-    --ring: 216 94% 59%;
-    
-    /* Custom Design Tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(216 94% 59%), hsl(216 94% 65%));
-    --gradient-success: linear-gradient(135deg, hsl(143 69% 45%), hsl(143 69% 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(44 100% 63%), hsl(44 100% 68%));
-    
-    --shadow-soft: 0 4px 12px hsla(216 94% 59% / 0.15);
-    --shadow-strong: 0 8px 24px hsla(216 94% 59% / 0.25);
-    --shadow-accent: 0 4px 16px hsla(44 100% 63% / 0.3);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    
-    --radius: 1rem;
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
 
-    --sidebar-background: 0 0% 98%;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+body {
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--matrix-text);
+  background-color: var(--matrix-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
 
-    --sidebar-primary: 240 5.9% 10%;
+/* Matrix theme components */
+.matrix-bg {
+  background: var(--matrix-bg);
+}
 
-    --sidebar-primary-foreground: 0 0% 98%;
+.matrix-card {
+  background: var(--matrix-card);
+  border: 1px solid rgba(0, 255, 65, 0.2);
+  border-radius: 12px;
+}
 
-    --sidebar-accent: 240 4.8% 95.9%;
+.matrix-text {
+  color: var(--matrix-text);
+  font-family: 'JetBrains Mono', monospace;
+}
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
+.matrix-text-green {
+  color: var(--matrix-green);
+  font-family: 'JetBrains Mono', monospace;
+}
 
-    --sidebar-border: 220 13% 91%;
+.matrix-button {
+  background: linear-gradient(135deg, var(--matrix-green), var(--matrix-green-dark));
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all 0.3s ease;
+}
 
-    --sidebar-ring: 217.2 91.2% 59.8%;
+.matrix-button:hover {
+  background: linear-gradient(135deg, var(--matrix-accent), var(--matrix-green));
+  transform: translateY(-1px);
+}
+
+.matrix-button:disabled {
+  background: #333;
+  color: #666;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.matrix-input {
+  background: rgba(0, 255, 65, 0.05);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+  border-radius: 8px;
+  color: var(--matrix-text);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.matrix-input:focus {
+  border-color: var(--matrix-green);
+  box-shadow: 0 0 0 2px rgba(0, 255, 65, 0.2);
+  outline: none;
+}
+
+.matrix-input::placeholder {
+  color: rgba(0, 255, 65, 0.5);
+}
+
+/* Subtle matrix rain effect */
+@keyframes matrix-rain {
+  0% {
+    transform: translateY(-100vh);
+    opacity: 0;
   }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+  10% {
+    opacity: 0.6;
   }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.matrix-rain {
+  position: absolute;
+  color: var(--matrix-green);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  opacity: 0.3;
+  animation: matrix-rain linear infinite;
+  pointer-events: none;
+}
+
+/* Progress bar styling */
+.matrix-progress {
+  background: rgba(0, 255, 65, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.matrix-progress-fill {
+  background: linear-gradient(90deg, var(--matrix-green), var(--matrix-accent));
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+/* Clean animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.6);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+.glow {
+  animation: glow 2s infinite;
+}
+
+/* Touch-friendly interactions */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .matrix-rain {
+    opacity: 0.1;
+    font-size: 10px;
+  }
+  
+  .matrix-card {
+    border-radius: 8px;
+  }
+  
+  .matrix-button {
+    border-radius: 6px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.1s !important;
+    transition-duration: 0.1s !important;
+  }
+  
+  .matrix-rain {
+    animation: none;
+    opacity: 0.1;
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--matrix-green);
+  outline-offset: 2px;
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--matrix-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--matrix-green);
+  border-radius: 3px;
+}
+
+/* Typography helpers */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.text-matrix {
+  color: var(--matrix-green);
+}
+
+.text-matrix-dim {
+  color: var(--matrix-text-dim);
+}
+
+/* Layout helpers */
+.container-clean {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-spacing {
+  padding: 2rem 0;
+}
+
+/* Remove excessive shadows and borders globally */
+* {
+  box-shadow: none !important;
+}
+
+.card-clean {
+  background: var(--matrix-card);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card-clean:hover {
+  background: rgba(10, 10, 10, 0.8);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-0;
   }
-
+  
   body {
-    @apply bg-background text-foreground font-poppins;
+    @apply bg-black text-white;
   }
 }
 
-@layer components {
-  /* Interactive Button Variants */
-  .btn-funnel {
-    @apply px-6 py-4 rounded-2xl font-semibold text-center transition-all duration-300 ease-out;
-    @apply hover:scale-105 active:scale-95 shadow-soft hover:shadow-strong;
-  }
-  
-  .btn-primary {
-    @apply btn-funnel bg-gradient-to-r from-primary to-primary/90 text-primary-foreground;
-  }
-  
-  .btn-secondary {
-    @apply btn-funnel bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground;
-  }
-  
-  .btn-accent {
-    @apply btn-funnel bg-gradient-to-r from-accent to-accent/90 text-accent-foreground;
-  }
-  
-  /* Quiz Cards */
-  .quiz-card {
-    @apply bg-card border border-border rounded-2xl p-6 shadow-soft transition-all duration-300;
-    @apply hover:shadow-strong hover:scale-105 cursor-pointer;
-  }
-  
-  .quiz-card.selected {
-    @apply border-primary bg-primary/5 shadow-strong;
-  }
-  
-  /* Progress Elements */
-  .progress-bar {
-    @apply w-full h-2 bg-muted rounded-full overflow-hidden;
-  }
-  
-  .progress-fill {
-    @apply h-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 ease-out;
-  }
-  
-  /* Animations */
-  .pulse-grow {
-    @apply animate-pulse hover:animate-none;
-    animation: pulse-grow 2s infinite;
-  }
-  
-  .bounce-in {
-    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-  
-  .fade-in {
-    animation: fade-in 0.5s ease-out;
-  }
-  
-  .slide-up {
-    animation: slide-up 0.4s ease-out;
-  }
+/* Performance monitoring (development only) */
+.perf-monitor {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--matrix-green);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  z-index: 9999;
+  pointer-events: none;
 }
 
-@keyframes pulse-grow {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+/* Progress bar scan animation */
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
 }
 
-@keyframes bounce-in {
+/* Matrix Quiz Animations */
+@keyframes matrixFall {
   0% { 
+    transform: translateY(-100vh) rotateX(0deg);
     opacity: 0;
-    transform: scale(0.3) translateY(20px);
   }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05) translateY(-5px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { 
+    transform: translateY(100vh) rotateX(360deg);
+    opacity: 0;
   }
 }
 
-@keyframes fade-in {
+@keyframes glitch {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes pulse-green {
   0% { 
-    opacity: 0;
-    transform: translateY(10px);
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+    border-color: rgba(74, 222, 128, 0.5);
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
+  70% { 
+    box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+    border-color: rgba(74, 222, 128, 1);
+  }
+  100% { 
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    border-color: rgba(74, 222, 128, 0.5);
   }
 }
 
-@keyframes slide-up {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Quiz Card Hover Effects */
+.quiz-card-hover:hover {
+  animation: pulse-green 1.5s infinite;
+}
+
+.quiz-card-selected {
+  animation: glitch 0.5s ease-in-out;
 }
