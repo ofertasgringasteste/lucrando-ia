@@ -77,26 +77,30 @@ export const PersonalizationSection = ({ userData }: PersonalizationSectionProps
       <div className="max-w-md mx-auto relative z-10">
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-green-400 mb-4 mono">
-            Tu Plan Personalizado
+            ⚡ PLAN ACELERADO OPTIMIZADO PARA TI
           </h2>
           <p className="text-green-300 mono">
-            Basado en tus respuestas, este es el mejor método para ti:
+            Basado en tu análisis, este es tu método exclusivo:
           </p>
         </div>
 
         <div className="matrix-card p-6">
           <div className="text-center mb-6">
-            <div className="text-4xl mb-2">{personalizedPlan.icon}</div>
+            <div className="text-4xl mb-2">⚡</div>
             <h3 className="text-xl font-bold text-green-400 mono">
-              {personalizedPlan.title}
+              PLAN ACELERADO
             </h3>
             <p className="text-green-300 mono">
-              {personalizedPlan.description}
+              Perfecto para resultados rápidos
             </p>
           </div>
 
           <div className="space-y-3">
-            {personalizedPlan.steps.map((step, index) => (
+            {[
+              'Setup avanzado personalizado',
+              'Múltiples fuentes de ingresos',
+              'Automatización completa'
+            ].map((step, index) => (
               <div key={index} className="flex items-center space-x-3">
                 <div className="w-6 h-6 bg-green-400 text-black rounded-full flex items-center justify-center text-sm font-bold mono">
                   {index + 1}
@@ -112,7 +116,7 @@ export const PersonalizationSection = ({ userData }: PersonalizationSectionProps
                 Tiempo estimado para $200/día:
               </p>
               <p className="text-lg font-bold text-green-300 mono">
-                {userData.answers['ready-to-act'] === 'yes' ? '3-7 días' : '1-2 semanas'}
+                1-3 días
               </p>
             </div>
           </div>

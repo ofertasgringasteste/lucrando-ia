@@ -79,7 +79,7 @@ export const HeroSection = ({ userName, userData }: HeroSectionProps) => {
                 MÉTODO EXCLUSIVO ADAPTADO • SOLO{' '}
                 <span className="text-green-400 font-bold text-2xl">$6.99</span>
               </p>
-              </div>
+            </div>
           </motion.div>
 
           {/* Personalized Benefits Preview */}
@@ -92,18 +92,18 @@ export const HeroSection = ({ userName, userData }: HeroSectionProps) => {
             {[
               {
                 icon: '⚡',
-                title: `${getUserTimeText(userData.answers['free-time'])}`,
+                title: 'PLAN ACELERADO',
                 desc: 'OPTIMIZADO PARA TI'
               },
               {
                 icon: '🎓',
-                title: `${getAILevelText(userData.answers['ai-knowledge'])}`,
+                title: 'NIVEL INTERMEDIO',
                 desc: 'DOMINIO GARANTIZADO'
               },
               {
                 icon: '🎯',
-                title: `${getMotivationText(userData.answers['motivation'])}`,
-                desc: 'RESULTADOS EXPLOSIVOS'
+                title: 'NIVEL INTERMEDIO',
+                desc: 'DOMINIO GARANTIZADO'
               }
             ].map((benefit, index) => (
               <motion.div

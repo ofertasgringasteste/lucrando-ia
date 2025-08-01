@@ -25,17 +25,19 @@
       data-utmify-prevent-xcod-sck
       data-utmify-prevent-subids
       async
-      defer
-    ></script>
-    
+      defer>
+    </script>
   </head>
 
   <body>
-    <!-- Facebook Pixel Noscript -->
-    <noscript>
-      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1513440706114367&ev=PageView&noscript=1"/>
-    </noscript>
     <div id="root"></div>
+    
+    <!-- Facebook Pixel Noscript - Must be in body, not head -->
+    <noscript>
+      <img height="1" width="1" style="display:none" 
+           src="https://www.facebook.com/tr?id=1513440706114367&ev=PageView&noscript=1" 
+           alt="Facebook Pixel" />
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
