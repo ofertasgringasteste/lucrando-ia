@@ -8,7 +8,13 @@ export interface QuizAnswer {
 export interface QuizQuestion {
   id: string;
   title: string;
+  subtitle?: string;
   type: 'choice' | 'name' | 'toggle';
+  isInsight?: boolean;
+  isAggressive?: boolean;
+  isConscious?: boolean;
+  isTestimony?: boolean;
+  targetAudience?: 'beginners' | 'experts';
   answers?: QuizAnswer[];
   placeholder?: string;
 }

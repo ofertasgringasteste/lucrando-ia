@@ -11,99 +11,83 @@ interface HeroSectionProps {
 
 export const HeroSection = ({ userName, userData }: HeroSectionProps) => {
   return (
-    <section className="min-h-screen bg-black relative overflow-hidden">
-      {/* Matrix Background */}
+    <section className="min-h-screen bg-black relative overflow-hidden hero-clean">
+      {/* Minimalist Background */}
       <div className="absolute inset-0">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(6)].map((_, i) => (
           <motion.div
             key={`matrix-${i}`}
-            className="absolute text-green-400/20 mono text-xs pointer-events-none"
+            className="matrix-minimal"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animation: `matrixFall ${3 + Math.random() * 2}s linear infinite`,
-              animationDelay: `${Math.random() * 3}s`
+              animation: `matrixMinimal ${6 + Math.random() * 3}s linear infinite`,
+              animationDelay: `${Math.random() * 4}s`
             }}
           >
-            {Math.random().toString(2).substr(2, 5)}
+            {Math.random().toString(2).substr(2, 3)}
           </motion.div>
         ))}
         </div>
 
-      <div className="relative z-10 container mx-auto px-6 py-16">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
+      <div className="relative z-10 section-clean">
+        <div className="max-w-2xl mx-auto text-center space-y-12">
           
-          {/* Personalized Greeting */}
+          {/* Clean Personalized Greeting */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-4"
+            className="space-y-6"
           >
-            <motion.div
-              animate={{ rotate: [0, 10, -10, 0] }}
-              transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-              className="text-6xl mb-4"
-            >
-              👋
-            </motion.div>
+            <div className="text-5xl mb-6">👋</div>
             
-            <h1 className="text-4xl md:text-6xl font-bold text-green-400 leading-tight mono">
-              ¡HOLA {userName.toUpperCase()}! 👋
+            <h1 className="title-clean">
+              ¡Hola {userName}!
               <br />
-              <motion.span 
-                className="text-green-300 inline-block"
-                animate={{ scale: [1, 1.05, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-              >
-                TU GUÍA PERSONALIZADA
-              </motion.span>
-              <br />
-              ESTÁ LISTA 🚀
+              <span className="text-emerald-400">Tu guía personalizada está lista</span>
             </h1>
           </motion.div>
 
-          {/* Main Value Proposition */}
+          {/* Clean Value Proposition */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="space-y-6"
+            className="space-y-8"
           >
-            <h2 className="text-2xl md:text-3xl text-green-300 font-semibold mono">
-              GANA $200 DIARIOS CON IA DESDE TU CELULAR
+            <h2 className="subtitle-clean">
+              Método personalizado para ganar $200 diarios con IA
             </h2>
             
-            <div className="matrix-card p-6 inline-block">
-              <p className="text-xl text-green-300 font-medium mono">
-                MÉTODO EXCLUSIVO ADAPTADO • SOLO{' '}
-                <span className="text-green-400 font-bold text-2xl">$6.99</span>
-              </p>
+            <div className="price-display-clean">
+              <span>Acceso exclusivo por solo</span>
+              <span className="price-value">$6.99</span>
             </div>
           </motion.div>
 
-          {/* Personalized Benefits Preview */}
+          {/* Clean Benefits Preview */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto"
+            className="feature-list-clean"
           >
             {[
               {
                 icon: '⚡',
-                title: 'PLAN ACELERADO',
-                desc: 'OPTIMIZADO PARA TI'
+                title: 'Plan Personalizado',
+                desc: 'Optimizado para tu perfil'
               },
               {
                 icon: '🎓',
-                title: 'NIVEL INTERMEDIO',
-                desc: 'DOMINIO GARANTIZADO'
+                title: 'Nivel Adaptado',
+                desc: 'Según tu experiencia con IA'
               },
               {
                 icon: '🎯',
-                title: 'NIVEL INTERMEDIO',
-                desc: 'DOMINIO GARANTIZADO'
+                title: 'Resultados Garantizados',
+                desc: 'Método probado y validado'
               }
             ].map((benefit, index) => (
               <motion.div
@@ -111,16 +95,18 @@ export const HeroSection = ({ userName, userData }: HeroSectionProps) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.2 + index * 0.1 }}
-                className="matrix-card p-4"
+                className="feature-item-clean"
               >
-                <div className="text-3xl mb-2">{benefit.icon}</div>
-                <h3 className="text-green-400 font-semibold text-sm mb-1 mono">{benefit.title}</h3>
-                <p className="text-green-300 text-xs mono">{benefit.desc}</p>
+                <span className="feature-icon">{benefit.icon}</span>
+                <div>
+                  <h3 className="text-emerald-400 font-semibold mb-1">{benefit.title}</h3>
+                  <p className="text-gray-400 text-sm">{benefit.desc}</p>
+                </div>
               </motion.div>
             ))}
           </motion.div>
 
-          {/* Main CTA */}
+          {/* Clean Main CTA */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -128,45 +114,33 @@ export const HeroSection = ({ userName, userData }: HeroSectionProps) => {
             className="pt-8"
           >
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
               <a 
                 href={utmManager.addUTMsToUrl("https://pay.speedsellx.com/688958DCDF9ED")}
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="block w-full max-w-md mx-auto h-16 text-xl font-bold matrix-button relative overflow-hidden"
+                className="matrix-button-clean w-full max-w-md mx-auto block text-center text-lg font-semibold py-4"
                 onClick={() => {
                   trackingEvents.ctaClick('Main CTA', 'Hero Section');
                   trackingEvents.initiateCheckout(6.99);
                 }}
               >
-                <motion.div
-                  className="flex items-center space-x-3"
-                  animate={{ x: [0, 5, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <span>🚀</span>
-                  <span>¡QUIERO DOMINAR LA IA AHORA - $6.99!</span>
-                  <span>⚡</span>
-                </motion.div>
-
-                {/* Pulsing effect */}
-                <motion.div
-                  className="absolute inset-0 bg-white/20 rounded-lg"
-                  animate={{ opacity: [0, 0.4, 0] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
+                <span className="flex items-center justify-center space-x-2">
+                  <span>Obtener mi guía por</span>
+                  <span className="price-highlight">$6.99</span>
+                </span>
               </a>
             </motion.div>
 
             <motion.p 
-              className="text-green-300 text-sm mt-4 mono"
+              className="text-gray-400 text-sm mt-6 text-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 2 }}
             >
-              Descarga inmediata • Garantía 30 días • Soporte en español
+              ✓ Acceso inmediato  ✓ Garantía 30 días  ✓ Soporte en español
             </motion.p>
           </motion.div>
         </div>

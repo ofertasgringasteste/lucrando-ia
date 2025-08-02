@@ -48,6 +48,11 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
   const [isAnimating, setIsAnimating] = useState(false);
   const [showParticles, setShowParticles] = useState(false);
 
+  // Reset selectedAnswer when question changes
+  useEffect(() => {
+    setSelectedAnswer(answer || '');
+  }, [question.id, answer]);
+
   const { 
     isMobile, 
     shouldReduceAnimations
@@ -101,56 +106,36 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
       className="container-clean w-full"
     >
       <div className="relative">
-        {/* Matrix Background Effect */}
-        <div className="absolute inset-0 opacity-10">
-          {[...Array(8)].map((_, i) => (
-            <motion.div
-              key={`matrix-bg-${i}`}
-              className="absolute text-green-400/20 mono text-xs"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -20, 0],
-                opacity: [0.1, 0.3, 0.1]
-              }}
-              transition={{
-                duration: 3 + Math.random() * 2,
-                repeat: Infinity,
-                delay: Math.random() * 2
-              }}
-            >
-              {Math.random().toString(2).substr(2, 4)}
-            </motion.div>
-          ))}
+        {/* Subtle Background */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-emerald-500/5 rounded-xl"></div>
         </div>
 
-                 <div className="matrix-card p-4 relative">
-          {/* AI Avatar Header */}
+                                  <div className={`matrix-card-clean relative ${
+                  question.isInsight 
+                    ? 'bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border-yellow-400/30' 
+                    : question.isAggressive 
+                    ? 'bg-gradient-to-br from-red-500/10 to-orange-500/10 border-red-400/30'
+                    : question.isConscious
+                    ? 'bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border-purple-400/30'
+                    : question.isTestimony
+                    ? 'bg-gradient-to-br from-amber-500/10 to-yellow-500/10 border-amber-400/30'
+                    : ''
+                }`}>
+          {/* Simple Question Header */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="text-center mb-4"
+            className="text-center mb-6"
           >
-            <motion.div 
-              className="w-12 h-12 mx-auto mb-3 bg-green-400/20 rounded-full flex items-center justify-center border-2 border-green-400/50"
-              animate={{ 
-                scale: [1, 1.1, 1],
-                borderColor: ['rgba(74, 222, 128, 0.5)', 'rgba(74, 222, 128, 1)', 'rgba(74, 222, 128, 0.5)']
-              }}
-              transition={{ duration: 2, repeat: Infinity }}
-            >
-              <span className="text-xl">🤖</span>
-            </motion.div>
-            <motion.p 
-              className="text-green-400 text-xs mono font-bold"
-              animate={{ opacity: [0.7, 1, 0.7] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              IA ANALISANDO... {Math.floor(Math.random() * 40) + 60}% COMPLETADO
-            </motion.p>
+            <div className="text-5xl mb-4">
+              {question.isInsight ? '💡' 
+               : question.isAggressive ? '⚡' 
+               : question.isConscious ? '🧠'
+               : question.isTestimony ? '⭐'
+               : '🤔'}
+            </div>
           </motion.div>
 
           {/* Question Title */}
@@ -160,11 +145,36 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
             transition={{ delay: 0.3, duration: 0.6 }}
             className="text-center mb-6"
           >
-            <h2 className="text-xl md:text-2xl font-bold text-green-400 leading-tight mb-3 mono">
+            <h2 className={`text-xl md:text-2xl font-bold leading-tight mb-3 ${
+              question.isInsight ? 'text-yellow-400' 
+              : question.isAggressive ? 'text-red-400' 
+              : question.isConscious ? 'text-purple-400'
+              : question.isTestimony ? 'text-amber-400'
+              : 'text-emerald-400'
+            }`}>
               {question.title.replace('[NOME]', userName.toUpperCase())}
             </h2>
+            
+            {/* Subtitle */}
+            {question.subtitle && (
+              <motion.p 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5, duration: 0.6 }}
+                className="text-sm md:text-base text-gray-400 mb-3 leading-relaxed"
+              >
+                {question.subtitle}
+              </motion.p>
+            )}
+            
             <motion.div 
-              className="w-16 h-0.5 bg-green-400/50 mx-auto rounded-full"
+              className={`w-16 h-0.5 mx-auto rounded-full ${
+                question.isInsight ? 'bg-yellow-400/50' 
+                : question.isAggressive ? 'bg-red-400/50'
+                : question.isConscious ? 'bg-purple-400/50'
+                : question.isTestimony ? 'bg-amber-400/50'
+                : 'bg-green-400/50'
+              }`}
               initial={{ width: "0%" }}
               animate={{ width: "100%" }}
               transition={{ delay: 0.5, duration: 0.8 }}
@@ -184,7 +194,7 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
               value={selectedAnswer}
               onChange={(e) => handleInputChange(e.target.value)}
               placeholder={question.placeholder}
-              className="matrix-input h-14 text-lg text-center"
+              className="w-full p-4 text-lg text-center bg-gray-900 border border-gray-700 rounded-xl text-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none transition-all"
               autoFocus={!isMobile}
             />
           </motion.div>
@@ -213,10 +223,10 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                     transition: { duration: 0.2 }
                   }}
                   whileTap={{ scale: 0.98 }}
-                  className={`w-full p-4 text-left rounded-lg transition-all duration-300 touch-target relative overflow-hidden group ${
+                  className={`w-full p-4 text-left rounded-xl transition-all duration-300 touch-target relative overflow-hidden group ${
                     selectedAnswer === answerOption.id
-                      ? 'bg-green-400/20 text-green-300 border-2 border-green-400 shadow-lg shadow-green-400/25'
-                      : 'bg-gray-900/70 text-gray-300 hover:bg-green-400/10 border-2 border-gray-700/50 hover:border-green-400/50'
+                      ? 'bg-emerald-500/20 text-emerald-300 border-2 border-emerald-400 shadow-lg shadow-emerald-400/25'
+                      : 'bg-gray-900/70 text-gray-300 hover:bg-emerald-400/10 border-2 border-gray-700/50 hover:border-emerald-400/50'
                   }`}
                 >
                   {/* Particle Effect */}
@@ -225,26 +235,24 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                     onComplete={() => setShowParticles(false)}
                   />
                   
-                  {/* Matrix Scan Line Effect */}
+                  {/* Hover Effect */}
                   <motion.div 
-                    className="absolute inset-0 bg-green-400/5"
+                    className="absolute inset-0 bg-emerald-400/5"
                     initial={{ x: '-100%' }}
                     whileHover={{ x: '100%' }}
                     transition={{ duration: 0.6 }}
                   />
                   
-                  {/* Glitch Effect for Selected */}
+                  {/* Selected State Effect */}
                   {selectedAnswer === answerOption.id && (
                     <motion.div
-                      className="absolute inset-0 bg-green-400/10"
+                      className="absolute inset-0 bg-emerald-400/10"
                       animate={{ 
-                        opacity: [0, 0.3, 0, 0.2, 0],
-                        x: [0, 2, -2, 1, 0]
+                        opacity: [0, 0.2, 0]
                       }}
                       transition={{ 
-                        duration: 0.5, 
-                        repeat: Infinity,
-                        repeatDelay: 2 
+                        duration: 1.5, 
+                        repeat: Infinity
                       }}
                     />
                   )}
@@ -262,9 +270,9 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                       {answerOption.emoji}
                     </motion.div>
                     
-                    {/* Text with Matrix Font */}
+                    {/* Text */}
                     <span className={`flex-1 text-base font-medium ${
-                      selectedAnswer === answerOption.id ? 'mono text-green-300' : 'text-gray-300'
+                      selectedAnswer === answerOption.id ? 'text-emerald-300' : 'text-gray-300'
                     }`}>
                       {answerOption.text}
                     </span>
@@ -275,7 +283,7 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                         <motion.div
                           initial={{ scale: 0, rotate: -180 }}
                           animate={{ scale: 1, rotate: 0 }}
-                          className="w-8 h-8 bg-green-400 rounded-full flex items-center justify-center"
+                          className="w-8 h-8 bg-emerald-400 rounded-full flex items-center justify-center"
                         >
                           <motion.div
                             initial={{ scale: 0 }}
@@ -286,13 +294,13 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                           </motion.div>
                         </motion.div>
                       ) : (
-                        <div className="w-8 h-8 border-2 border-gray-600 rounded-full group-hover:border-green-400/50 transition-colors duration-300" />
+                        <div className="w-8 h-8 border-2 border-gray-600 rounded-full group-hover:border-emerald-400/50 transition-colors duration-300" />
                       )}
                       
                       {/* Pulsing Ring for Selected */}
                       {selectedAnswer === answerOption.id && (
                         <motion.div
-                          className="absolute inset-0 border-2 border-green-400 rounded-full"
+                          className="absolute inset-0 border-2 border-emerald-400 rounded-full"
                           animate={{ 
                             scale: [1, 1.5, 1],
                             opacity: [1, 0, 1]
@@ -335,8 +343,8 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                     isDisabled
                       ? 'bg-red-900/20 text-red-400 cursor-not-allowed border border-red-500/50'
                       : selectedAnswer === answerOption.id
-                      ? 'bg-green-400/20 text-white border border-green-400'
-                      : 'bg-gray-800/50 text-gray-300 hover:bg-green-400/10 border border-gray-700'
+                      ? 'bg-emerald-400/20 text-white border border-emerald-400'
+                      : 'bg-gray-800/50 text-gray-300 hover:bg-emerald-400/10 border border-gray-700'
                   }`}
                   disabled={isDisabled}
                 >
@@ -355,7 +363,7 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="w-6 h-6 bg-green-400 rounded-full flex items-center justify-center"
+                        className="w-6 h-6 bg-emerald-400 rounded-full flex items-center justify-center"
                       >
                         <Check className="w-4 h-4 text-black" />
                       </motion.div>
@@ -376,13 +384,13 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
         >
           {/* Progress Indicator */}
           <motion.div 
-            className="text-center mb-3"
+            className="text-center mb-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8 }}
           >
-            <p className="text-green-400/70 text-sm mono">
-              {canProceed ? '✅ RESPUESTA REGISTRADA' : '⏳ SELECCIONA UNA OPCIÓN'}
+            <p className="text-emerald-400/70 text-base">
+              {canProceed ? '✅ Perfecto, continuemos' : '👆 Selecciona tu respuesta'}
             </p>
           </motion.div>
 
@@ -394,9 +402,9 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
             <Button
               onClick={handleNext}
               disabled={!canProceed}
-              className={`w-full h-12 text-base font-bold relative overflow-hidden transition-all duration-300 ${
+              className={`matrix-button-clean w-full h-12 text-base font-bold relative overflow-hidden transition-all duration-300 ${
                 canProceed 
-                  ? 'bg-green-400 text-black hover:bg-green-300 shadow-lg shadow-green-400/25' 
+                  ? 'bg-emerald-400 text-black hover:bg-emerald-300 shadow-lg shadow-emerald-400/25' 
                   : 'bg-gray-700/50 text-gray-500 cursor-not-allowed'
               }`}
             >
@@ -424,13 +432,13 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                 {canProceed ? (
                   <>
                     <motion.span 
-                      className="font-black mono"
+                      className="font-bold"
                       animate={{ 
                         opacity: [1, 0.8, 1] 
                       }}
                       transition={{ duration: 0.8, repeat: Infinity }}
                     >
-                      CONTINUAR ANÁLISIS
+                      CONTINUAR
                     </motion.span>
                     <motion.div
                       animate={{ x: [0, 5, 0] }}
@@ -440,14 +448,14 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                     </motion.div>
                   </>
                 ) : (
-                  <span className="mono">ESPERANDO SELECCIÓN...</span>
+                  <span>Selecciona una opción...</span>
                 )}
               </motion.div>
 
               {/* Pulsing Border for Active */}
               {canProceed && (
                 <motion.div
-                  className="absolute inset-0 border-2 border-green-400 rounded-lg"
+                  className="absolute inset-0 border-2 border-emerald-400 rounded-lg"
                   animate={{ 
                     opacity: [0, 0.5, 0],
                     scale: [1, 1.02, 1]
@@ -470,7 +478,7 @@ export const QuestionCard = ({ question, answer, userName, onAnswer, onNext }: Q
                 exit={{ opacity: 0, y: -10 }}
                 className="text-center"
               >
-                <p className="text-red-400 text-sm mono">
+                <p className="text-red-400 text-sm">
                   ⚠️ Selecciona una opción válida para continuar
                 </p>
               </motion.div>

@@ -19,7 +19,7 @@ const testimonials: Testimonial[] = [
     location: "México",
     text: "Soy madre soltera con 2 hijos. Con solo 30 minutos al día logré $180 diarios. ¡Mi vida cambió completamente!",
     earnings: "$180/día",
-    avatar: "👩🏻‍💼",
+    avatar: "/testimonials/mulher1.jpg",
     rating: 5
   },
   {
@@ -28,7 +28,7 @@ const testimonials: Testimonial[] = [
     location: "Colombia", 
     text: "No sabía nada de IA. En 2 semanas ya estaba ganando $150 diarios trabajando desde casa. ¡Increíble!",
     earnings: "$150/día",
-    avatar: "👩🏽‍💻",
+    avatar: "/testimonials/mulher2.jpg",
     rating: 5
   },
   {
@@ -37,7 +37,7 @@ const testimonials: Testimonial[] = [
     location: "España",
     text: "Después de estar sin trabajo, esto me salvó. $200 diarios constantes y tiempo para mi familia.",
     earnings: "$200/día", 
-    avatar: "👩🏼‍🔬",
+    avatar: "/testimonials/mulher3.jpg",
     rating: 5
   },
   {
@@ -46,7 +46,7 @@ const testimonials: Testimonial[] = [
     location: "Argentina",
     text: "Pensé que era imposible. Ahora pago todas mis deudas y ahorro para mi casa. ¡Gracias!",
     earnings: "$175/día",
-    avatar: "👩🏻‍🎓",
+    avatar: "/testimonials/mulher1.jpg",
     rating: 5
   },
   {
@@ -55,7 +55,7 @@ const testimonials: Testimonial[] = [
     location: "Chile",
     text: "Mi esposo no me creía. Cuando vio mi primer pago de $5,400 en un mes se quedó sin palabras.",
     earnings: "$220/día",
-    avatar: "👩🏽‍💼",
+    avatar: "/testimonials/mulher2.jpg",
     rating: 5
   }
 ];
@@ -111,28 +111,28 @@ export const TestimonialsCarousel = () => {
   };
 
   return (
-    <section className="py-16 px-6 bg-black relative overflow-hidden">
-      {/* Matrix Background */}
+    <section className="py-16 px-6 bg-gradient-clean relative overflow-hidden">
+      {/* Minimalist Background */}
       <div className="absolute inset-0">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(5)].map((_, i) => (
           <div
             key={`matrix-${i}`}
-            className="absolute text-green-400/20 mono text-xs pointer-events-none"
+            className="matrix-minimal"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animation: `matrixFall ${3 + Math.random() * 2}s linear infinite`,
-              animationDelay: `${Math.random() * 3}s`
+              animation: `matrixMinimal ${6 + Math.random() * 3}s linear infinite`,
+              animationDelay: `${Math.random() * 4}s`
             }}
           >
-            {Math.random().toString(2).substr(2, 5)}
+            {Math.random().toString(2).substr(2, 3)}
           </div>
         ))}
       </div>
       
       <div className="max-w-4xl mx-auto relative z-10">
         
-        {/* Section Header */}
+        {/* Clean Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -140,11 +140,11 @@ export const TestimonialsCarousel = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-green-400 mb-4 mono">
-            Mujeres como tú ya lo lograron 🌟
+          <h2 className="title-clean mb-4">
+            Mujeres como tú ya lo lograron
           </h2>
-          <p className="text-lg text-green-300 mono">
-            Historias reales de éxito en español
+          <p className="subtitle-clean">
+            Historias reales de éxito 🌟
           </p>
         </motion.div>
 
@@ -167,10 +167,10 @@ export const TestimonialsCarousel = () => {
                   onDragEnd={handleDragEnd}
                   whileDrag={{ scale: 0.95 }}
                 >
-                  <div className="matrix-card p-6 md:p-8 mx-auto max-w-lg">
+                  <div className="matrix-card-clean mx-auto max-w-lg">
                     
                     {/* Rating Stars */}
-                    <div className="flex items-center justify-center mb-4">
+                    <div className="flex items-center justify-center mb-6">
                       {[...Array(testimonial.rating)].map((_, i) => (
                         <motion.div
                           key={i}
@@ -178,14 +178,14 @@ export const TestimonialsCarousel = () => {
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: i * 0.1 }}
                         >
-                          <Star className="w-5 h-5 text-green-400 fill-current" />
+                          <Star className="w-5 h-5 text-emerald-400 fill-current" />
                         </motion.div>
                       ))}
                     </div>
 
                     {/* Testimonial Text */}
                     <motion.blockquote 
-                      className="text-lg md:text-xl text-green-300 mb-6 leading-relaxed text-center italic mono"
+                      className="text-lg text-gray-300 mb-6 leading-relaxed text-center"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 }}
@@ -194,35 +194,32 @@ export const TestimonialsCarousel = () => {
                     </motion.blockquote>
 
                     {/* User Info */}
-                    <div className="flex items-center justify-center space-x-4 mb-4">
-                      <motion.div 
-                        className="text-4xl"
-                        animate={{ rotate: [0, 10, -10, 0] }}
-                        transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
-                      >
-                        {testimonial.avatar}
-                      </motion.div>
+                    <div className="flex items-center justify-center space-x-4 mb-6">
+                      <div className="w-16 h-16 rounded-full overflow-hidden border-3 border-emerald-400/50">
+                        <img 
+                          src={testimonial.avatar} 
+                          alt={testimonial.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
                       
                       <div className="text-center">
-                        <h4 className="font-semibold text-green-400 text-lg mono">
+                        <h4 className="font-semibold text-emerald-400 text-lg">
                           {testimonial.name}
                         </h4>
-                        <p className="text-green-300 text-sm mono">
+                        <p className="text-gray-400 text-sm">
                           {testimonial.location}
                         </p>
                       </div>
                     </div>
 
                     {/* Earnings Badge */}
-                    <motion.div 
-                      className="text-center"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                    >
-                      <span className="inline-block bg-green-400 text-black px-4 py-2 rounded-full font-bold text-lg shadow-lg mono">
-                        💰 {testimonial.earnings}
-                      </span>
-                    </motion.div>
+                    <div className="text-center">
+                      <div className="price-display-clean">
+                        <span>Gana</span>
+                        <span className="price-value">{testimonial.earnings}</span>
+                      </div>
+                    </div>
                   </div>
                 </motion.div>
               ))}
@@ -235,7 +232,7 @@ export const TestimonialsCarousel = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={goToPrevious}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-green-400/20 backdrop-blur-sm rounded-full border border-green-400/40 flex items-center justify-center text-green-300 hover:text-green-400 transition-colors z-10"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-emerald-500/20 backdrop-blur-sm rounded-full border border-emerald-400/40 flex items-center justify-center text-emerald-300 hover:text-emerald-400 transition-colors z-10"
             >
               <ChevronLeft className="w-6 h-6" />
             </motion.button>
@@ -244,7 +241,7 @@ export const TestimonialsCarousel = () => {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={goToNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-green-400/20 backdrop-blur-sm rounded-full border border-green-400/40 flex items-center justify-center text-green-300 hover:text-green-400 transition-colors z-10"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-emerald-500/20 backdrop-blur-sm rounded-full border border-emerald-400/40 flex items-center justify-center text-emerald-300 hover:text-emerald-400 transition-colors z-10"
             >
               <ChevronRight className="w-6 h-6" />
             </motion.button>
@@ -258,8 +255,8 @@ export const TestimonialsCarousel = () => {
                 onClick={() => goToSlide(index)}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
                   index === currentIndex
-                    ? 'bg-green-400 w-8'
-                    : 'bg-green-400/30 hover:bg-green-400/60'
+                    ? 'bg-emerald-400 w-8'
+                    : 'bg-emerald-400/30 hover:bg-emerald-400/60'
                 }`}
                 whileHover={{ scale: 1.2 }}
                 whileTap={{ scale: 0.8 }}
@@ -274,7 +271,7 @@ export const TestimonialsCarousel = () => {
             transition={{ delay: 1, duration: 0.8 }}
             className="md:hidden text-center mt-6"
           >
-            <p className="text-sm text-green-300 flex items-center justify-center space-x-2 mono">
+            <p className="text-sm text-gray-400 flex items-center justify-center space-x-2">
               <span>👆</span>
               <span>Desliza para ver más historias</span>
             </p>
@@ -300,16 +297,12 @@ export const TestimonialsCarousel = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2 * index, duration: 0.6 }}
               viewport={{ once: true }}
-              className="text-center matrix-card p-4"
+              className="text-center matrix-card-clean"
             >
-              <motion.div 
-                className="text-2xl font-bold text-green-400 mono"
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
-              >
+              <div className="text-2xl font-bold text-emerald-400 mb-2">
                 {stat.number}
-              </motion.div>
-              <div className="text-sm text-green-300 mono">
+              </div>
+              <div className="text-sm text-gray-400">
                 {stat.label}
               </div>
             </motion.div>

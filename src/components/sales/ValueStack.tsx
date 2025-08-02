@@ -89,96 +89,94 @@ export const ValueStack = () => {
   };
 
   return (
-    <section className="py-16 px-6 bg-black relative overflow-hidden">
-      {/* Matrix Background */}
+    <section className="py-16 px-6 bg-gradient-clean relative overflow-hidden">
+      {/* Minimalist Background */}
       <div className="absolute inset-0">
-        {[...Array(15)].map((_, i) => (
+        {[...Array(5)].map((_, i) => (
           <div
             key={`matrix-${i}`}
-            className="absolute text-green-400/20 mono text-xs pointer-events-none"
+            className="matrix-minimal"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              animation: `matrixFall ${3 + Math.random() * 2}s linear infinite`,
-              animationDelay: `${Math.random() * 3}s`
+              animation: `matrixMinimal ${6 + Math.random() * 3}s linear infinite`,
+              animationDelay: `${Math.random() * 4}s`
             }}
           >
-            {Math.random().toString(2).substr(2, 5)}
+            {Math.random().toString(2).substr(2, 3)}
           </div>
         ))}
       </div>
       
-      <div className="max-w-md mx-auto relative z-10">
-        <div className="text-center mb-8">
-          <h2 className="text-2xl font-bold text-green-400 mb-4 mono">
-            Todo lo que obtienes HOY
+      <div className="max-w-2xl mx-auto relative z-10">
+        <div className="text-center mb-12">
+          <h2 className="title-clean mb-6">
+            Todo lo que obtienes hoy
           </h2>
-          <p className="text-green-300 mono">
-            Valor total: <span className="line-through">${totalValue}</span>
+          <p className="subtitle-clean">
+            Valor normal: <span className="line-through text-gray-500">${totalValue}</span>
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-4">
           {valueItems.map((item) => (
             <div
               key={item.id}
-              className={`matrix-card transition-all duration-300 cursor-pointer ${
-                expandedItem === item.id ? 'border-green-400/40' : 'hover:border-green-400/30'
+              className={`matrix-card-clean transition-all duration-300 cursor-pointer ${
+                expandedItem === item.id ? 'border-emerald-400/40' : 'hover:border-emerald-400/30'
               }`}
               onClick={() => handleItemClick(item.id)}
             >
-              <div className="p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-3 flex-1">
-                    <span className="text-2xl">{item.emoji}</span>
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-green-400 mono">{item.title}</h3>
-                      <p className="text-sm text-green-300 mono">{item.description}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className="font-bold text-green-400 mono">{item.value}</span>
-                    <span className={`transition-transform text-green-300 ${
-                      expandedItem === item.id ? 'rotate-180' : ''
-                    }`}>
-                      ↓
-                    </span>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-4 flex-1">
+                  <span className="text-3xl">{item.emoji}</span>
+                  <div className="flex-1">
+                    <h3 className="font-semibold text-emerald-400 mb-1">{item.title}</h3>
+                    <p className="text-gray-400">{item.description}</p>
                   </div>
                 </div>
-
-                {expandedItem === item.id && (
-                  <div className="mt-4 pt-4 border-t border-green-400/20">
-                    <div className="space-y-2">
-                      {item.details.map((detail, index) => (
-                        <div key={index} className="flex items-start space-x-2">
-                          <span className="text-green-400 mt-0.5">✓</span>
-                          <span className="text-sm text-green-300 mono">{detail}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <div className="flex items-center space-x-3">
+                  <span className="font-bold text-emerald-400 text-lg">{item.value}</span>
+                  <span className={`transition-transform text-emerald-300 ${
+                    expandedItem === item.id ? 'rotate-180' : ''
+                  }`}>
+                    ↓
+                  </span>
+                </div>
               </div>
+
+              {expandedItem === item.id && (
+                <div className="mt-6 pt-6 border-t border-emerald-400/20">
+                  <div className="space-y-3">
+                    {item.details.map((detail, index) => (
+                      <div key={index} className="flex items-start space-x-3">
+                        <span className="text-emerald-400 mt-1">✓</span>
+                        <span className="text-gray-300">{detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>
 
-        {/* Price Comparison */}
-        <div className="mt-8 bg-green-400/10 border border-green-400/20 rounded-2xl p-6">
-          <div className="text-center space-y-4">
+        {/* Clean Price Comparison */}
+        <div className="mt-12 matrix-card-clean bg-gradient-to-r from-emerald-500/10 to-yellow-500/10 border-emerald-400/30">
+          <div className="text-center space-y-6">
             <div>
-              <p className="text-sm text-green-300 mono">Valor total normal:</p>
-              <p className="text-2xl line-through text-green-300 mono">${totalValue}</p>
+              <p className="text-gray-400 mb-2">Valor total normal:</p>
+              <p className="text-2xl line-through text-gray-500">${totalValue}</p>
             </div>
             
-            <div>
-              <p className="text-sm text-green-400 font-semibold mono">Tu precio HOY:</p>
-              <p className="text-4xl font-bold text-green-400 mono">$6.99</p>
+            <div className="price-display-clean mx-auto">
+              <span>Tu precio hoy:</span>
+              <span className="price-value">$6.99</span>
             </div>
             
             <div className="text-center">
-              <p className="text-sm font-semibold text-green-400 mono">
-                Ahorras: ${totalValue - 6.99} (94% OFF)
+              <p className="text-emerald-400 font-semibold">
+                ¡Ahorras ${(totalValue - 6.99).toFixed(2)} (94% descuento)!
               </p>
             </div>
           </div>
@@ -189,13 +187,16 @@ export const ValueStack = () => {
             href="https://pay.speedsellx.com/688958DCDF9ED" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="block w-full matrix-button text-lg font-semibold py-4 rounded-xl transition-all duration-300 mono"
+            className="matrix-button-clean w-full py-4 text-lg font-semibold"
           >
-            🔥 Obtener todo por $6.99
+            <span className="flex items-center justify-center space-x-2">
+              <span>Obtener todo por</span>
+              <span className="price-highlight">$6.99</span>
+            </span>
           </a>
           
-          <p className="text-xs text-green-300 mt-3 mono">
-            Precio especial válido por tiempo limitado
+          <p className="text-gray-400 mt-4">
+            💎 Oferta especial por tiempo limitado
           </p>
         </div>
       </div>

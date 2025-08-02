@@ -6,13 +6,15 @@
 
 /* Root variables for consistent theming */
 :root {
-  --matrix-green: #00FF41;
-  --matrix-green-dark: #008F11;
+  --matrix-green: #10b981;
+  --matrix-green-light: #34d399;
+  --matrix-green-dark: #059669;
   --matrix-bg: #000000;
-  --matrix-card: #0a0a0a;
+  --matrix-card: #111111;
   --matrix-text: #ffffff;
-  --matrix-text-dim: #b0b0b0;
-  --matrix-accent: #00cc33;
+  --matrix-text-dim: #9ca3af;
+  --matrix-accent: #10b981;
+  --price-color: #fbbf24;
 }
 
 /* Performance optimizations */
@@ -49,8 +51,24 @@ body {
 
 .matrix-card {
   background: var(--matrix-card);
-  border: 1px solid rgba(0, 255, 65, 0.2);
-  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+.matrix-card-clean {
+  background: var(--matrix-card);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.matrix-card-clean:hover {
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
 }
 
 .matrix-text {
@@ -67,15 +85,42 @@ body {
   background: linear-gradient(135deg, var(--matrix-green), var(--matrix-green-dark));
   color: #000;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Inter', sans-serif;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
 }
 
 .matrix-button:hover {
-  background: linear-gradient(135deg, var(--matrix-accent), var(--matrix-green));
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, var(--matrix-green-light), var(--matrix-green));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.4);
+}
+
+.matrix-button-clean {
+  background: linear-gradient(135deg, var(--matrix-green), var(--matrix-green-dark));
+  color: #000;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+}
+
+.matrix-button-clean:hover {
+  background: linear-gradient(135deg, var(--matrix-green-light), var(--matrix-green));
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -5px rgba(16, 185, 129, 0.4);
+}
+
+.price-highlight {
+  color: var(--price-color);
+  font-weight: 700;
+  font-size: 1.2em;
 }
 
 .matrix-button:disabled {
@@ -266,12 +311,168 @@ input:focus-visible {
 }
 
 .section-spacing {
-  padding: 2rem 0;
+  padding: 3rem 0;
 }
 
-/* Remove excessive shadows and borders globally */
-* {
-  box-shadow: none !important;
+.section-clean {
+  padding: 2.5rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Clean background gradients */
+.bg-gradient-clean {
+  background: linear-gradient(135deg, 
+    rgba(16, 185, 129, 0.03) 0%, 
+    rgba(0, 0, 0, 1) 50%, 
+    rgba(16, 185, 129, 0.03) 100%);
+}
+
+/* Clean hero section */
+.hero-clean {
+  background: radial-gradient(circle at 50% 50%, 
+    rgba(16, 185, 129, 0.1) 0%, 
+    rgba(0, 0, 0, 1) 70%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Clean title styles */
+.title-clean {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, var(--matrix-green-light), var(--matrix-green-dark));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle-clean {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--matrix-text-dim);
+  margin-bottom: 2rem;
+  line-height: 1.4;
+}
+
+/* Clean pricing display */
+.price-display-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.price-value {
+  color: var(--price-color);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Clean feature list */
+.feature-list-clean {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.feature-item-clean {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(16, 185, 129, 0.08);
+  border-radius: 12px;
+  border-left: 3px solid var(--matrix-green);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-item-clean:hover {
+  border-left-color: rgba(16, 185, 129, 0.8);
+  background: rgba(16, 185, 129, 0.12);
+  transform: translateX(2px);
+}
+
+.feature-item-clean::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(16, 185, 129, 0.05), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-item-clean:hover::before {
+  opacity: 1;
+}
+
+.feature-icon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.3));
+}
+
+/* Minimalist matrix effects */
+.matrix-minimal {
+  position: absolute;
+  pointer-events: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: rgba(16, 185, 129, 0.1);
+  animation: matrixMinimal 8s linear infinite;
+}
+
+@keyframes matrixMinimal {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.2;
+  }
+  90% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Clean button additional styles */
+.cta-button-primary {
+  background: linear-gradient(135deg, var(--matrix-green), var(--matrix-green-dark));
+  color: #000;
+  font-weight: 600;
+  padding: 1rem 2rem;
+  border-radius: 16px;
+  border: none;
+  font-size: 1.1rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.cta-button-primary:hover {
+  background: linear-gradient(135deg, var(--matrix-green-light), var(--matrix-green));
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -5px rgba(16, 185, 129, 0.4);
 }
 
 .card-clean {

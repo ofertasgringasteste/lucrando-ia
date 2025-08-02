@@ -15,9 +15,7 @@ interface InteractiveLandingProps {
 
 export const InteractiveLanding = ({ onStartQuiz }: InteractiveLandingProps) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [showNameInput, setShowNameInput] = useState(false);
-  const [userName, setUserNameState] = useState('');
-  const [nameError, setNameError] = useState('');
+
 
   // Initialize visibility and tracking
   useEffect(() => {
@@ -30,33 +28,20 @@ export const InteractiveLanding = ({ onStartQuiz }: InteractiveLandingProps) => 
 
   const handleDiscoverPotential = () => {
     triggerHapticFeedback([50, 100, 50]);
-    setShowNameInput(true);
     
-    // Track CTA click
+    // Set default name and go directly to quiz
+    setUserName('Usuario');
+    
+    // Track events
     trackingEvents.ctaClick('Discover Potential', 'Landing Page');
-  };
-
-  const handleNameSubmit = () => {
-    if (userName.trim().length < 2) {
-      setNameError('Por favor, ingresa tu nombre (mínimo 2 caracteres)');
-      return;
-    }
+    trackingEvents.leadGenerated('Usuario');
+    trackingEvents.quizStarted('Usuario');
     
-    setUserName(userName.trim());
-    setNameError('');
-    
-    // Track lead generation and quiz start
-    trackingEvents.leadGenerated(userName.trim());
-    trackingEvents.quizStarted(userName.trim());
-    
-    triggerHapticFeedback([50, 100, 50]);
+    // Start quiz immediately
     onStartQuiz();
   };
 
-  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setUserNameState(e.target.value);
-    setNameError('');
-  };
+
 
   // Simplified landing without typewriter effect
 
@@ -74,157 +59,127 @@ export const InteractiveLanding = ({ onStartQuiz }: InteractiveLandingProps) => 
   const itemVariants = createEntranceAnimation('up', 30);
 
   return (
-    <div className="min-h-screen bg-black relative overflow-hidden">
-      {/* Animated Background Elements */}
+    <div className="min-h-screen bg-black relative overflow-hidden hero-clean">
+      {/* Minimalist Background Elements */}
       <div className="absolute inset-0">
-        {/* Matrix Rain Effect */}
-        {[...Array(15)].map((_, i) => (
+        {/* Subtle Matrix Rain Effect */}
+        {[...Array(8)].map((_, i) => (
           <motion.div
             key={`matrix-${i}`}
-            className="absolute text-green-400 mono text-xs pointer-events-none"
+            className="matrix-minimal"
             style={{
               left: `${Math.random() * 100}%`,
               top: -20,
             }}
             animate={{
               y: [0, window.innerHeight + 40],
-              opacity: [0, 0.4, 0]
+              opacity: [0, 0.15, 0]
             }}
             transition={{
-              duration: 4 + Math.random() * 2,
+              duration: 6 + Math.random() * 3,
               repeat: Infinity,
-              delay: Math.random() * 3,
+              delay: Math.random() * 4,
               ease: "linear"
             }}
           >
-            {Math.random().toString(2).substr(2, 5)}
+            {Math.random().toString(2).substr(2, 3)}
           </motion.div>
         ))}
       </div>
 
       {/* Main Content */}
       <motion.div
-        className="relative z-10 flex flex-col items-center justify-center min-h-screen px-6 text-center"
+        className="relative z-10 section-clean text-center"
         variants={containerVariants}
         initial="initial"
         animate="animate"
       >
-        {/* Terminal and Money icons */}
+        {/* Clean Icon */}
         <motion.div
-          className="flex items-center justify-center mb-6 space-x-4"
+          className="mb-6"
           variants={itemVariants}
         >
-                     <motion.div
-             animate={{ rotate: [0, 360] }}
-             transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-             className="text-green-400 text-4xl mono"
-           >
-             {'>'}_
-           </motion.div>
-          <div className="text-6xl">💰</div>
-        </motion.div>
-
-        {/* Main Title with Typewriter Effect */}
-        <motion.div
-          className="text-center mb-6"
-          variants={itemVariants}
-        >
-          <h1 className="text-3xl md:text-5xl font-bold text-green-400 mb-2 mono leading-tight">
-            GANA $200 EN 1 DÍA
-          </h1>
-          <h2 className="text-xl md:text-2xl text-green-300 leading-tight mono">
-            SOLO EVALUANDO IAs
-          </h2>
-        </motion.div>
-
-        {/* Subtitle */}
-        <motion.p
-          className="text-lg md:text-xl text-green-300 mb-8 max-w-2xl mono"
-          variants={itemVariants}
-        >
-          MÉTODO REVELADO: SIN EXPERIENCIA • SIN INVERSIÓN • RESULTADOS EN 24H
-        </motion.p>
-
-
-
-        {/* Name Input Section */}
-        {showNameInput ? (
+          <div className="text-6xl mb-3">💰</div>
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
-            variants={itemVariants}
-          >
-            <div className="matrix-card p-6">
-              <h3 className="text-green-400 mono text-center mb-4">
-                [ACCESO EXCLUSIVO - INGRESA TU NOMBRE]
-              </h3>
-              
-              <div className="space-y-4">
-                <input
-                  type="text"
-                  value={userName}
-                  onChange={handleNameChange}
-                  placeholder="Nombre completo..."
-                  className="matrix-input w-full p-4 text-lg text-center"
-                  maxLength={50}
-                  autoFocus
-                />
-                
-                {nameError && (
-                  <motion.p
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-red-400 text-sm text-center mono"
-                  >
-                    [ERROR: {nameError}]
-                  </motion.p>
-                )}
-                
-                <button
-                  onClick={handleNameSubmit}
-                  disabled={userName.trim().length < 2}
-                  className="matrix-button w-full py-4 text-lg font-bold mono disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span className="flex items-center justify-center space-x-3">
-                    <span>ACTIVAR MÉTODO $200/DÍA</span>
-                    <span>→</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        ) : (
-          <motion.div variants={itemVariants}>
-            <button
-              onClick={handleDiscoverPotential}
-              className="matrix-button px-8 py-4 text-lg font-bold mono hover:scale-105 transition-transform duration-300"
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-2 h-2 bg-emerald-500 rounded-full mx-auto"
+          />
+        </motion.div>
+
+        {/* Aggressive Main Title */}
+        <motion.div
+          className="mb-6"
+          variants={itemVariants}
+        >
+          <h1 className="title-clean text-center">
+            GANA $200 DIARIOS
+          </h1>
+          <h2 className="subtitle-clean text-center">
+            EVALUANDO HERRAMIENTAS DE IA DESDE TU CELULAR
+          </h2>
+          
+          <div className="text-center mt-4">
+            <p className="text-amber-400 font-bold text-lg">
+              MÉTODO EXCLUSIVO REVELADO
+            </p>
+          </div>
+        </motion.div>
+
+        {/* Aggressive Benefits */}
+        <motion.div
+          className="feature-list-clean max-w-md mx-auto mb-6"
+          variants={itemVariants}
+        >
+          {[
+            { icon: '⚡', text: 'SIN EXPERIENCIA PREVIA NECESARIA' },
+            { icon: '📱', text: 'SOLO NECESITAS UN CELULAR' },
+            { icon: '💰', text: 'RESULTADOS GARANTIZADOS EN 24H' },
+            { icon: '🌎', text: 'TRABAJA DESDE CUALQUIER LUGAR' }
+          ].map((benefit, index) => (
+            <motion.div
+              key={index}
+              className="feature-item-clean"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.5 + index * 0.1 }}
             >
-              <span className="flex items-center space-x-3">
-                <span>GANAR $200 HOY</span>
-                <span>→</span>
-              </span>
-            </button>
-          </motion.div>
-        )}
+              <span className="feature-icon">{benefit.icon}</span>
+              <span className="text-white font-bold text-sm">{benefit.text}</span>
+            </motion.div>
+          ))}
+        </motion.div>
+
+
+
+        {/* Main CTA Button */}
+        <motion.div variants={itemVariants}>
+          <button
+            onClick={handleDiscoverPotential}
+            className="matrix-button-clean text-lg font-bold px-12 py-4"
+          >
+            <span className="flex items-center space-x-2">
+              <span>¡DESCUBRIR MÉTODO SECRETO!</span>
+              <span>🔥</span>
+            </span>
+          </button>
+        </motion.div>
 
         {/* Status Indicator */}
         <motion.div
-          className="mt-8 matrix-card p-3"
+          className="mt-6 text-center"
           variants={itemVariants}
         >
-          <div className="flex items-center justify-center space-x-2 text-green-400 text-sm mono">
+          <div className="flex items-center justify-center space-x-2 text-emerald-400 text-xs font-semibold">
             <motion.div
               animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="w-2 h-2 bg-green-400 rounded-full"
+              transition={{ duration: 1, repeat: Infinity }}
+              className="w-1.5 h-1.5 bg-emerald-500 rounded-full"
             />
-            <span>[STATUS: Sistema listo para análisis]</span>
+            <span>SISTEMA ACTIVO • DISPONIBLE AHORA</span>
           </div>
         </motion.div>
       </motion.div>
-
-
     </div>
   );
 };
